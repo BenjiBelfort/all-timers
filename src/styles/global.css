@@ -1,0 +1,276 @@
+@import "tailwindcss";
+
+/* =========================
+   VARIABLES
+========================= */
+
+:root {
+  --font-text: "Inter", system-ui, sans-serif;
+  --font-timer: "Orbitron", monospace;
+
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --surface-muted: #eef2f7;
+  --text: #0f172a;
+  --text-soft: #475569;
+  --border: rgba(15, 23, 42, 0.1);
+  --accent: #16a34a;
+  --accent-contrast: #ffffff;
+}
+
+.dark {
+  --bg: #020617;
+  --surface: #0f172a;
+  --surface-muted: #162033;
+  --text: #f8fafc;
+  --text-soft: #94a3b8;
+  --border: rgba(255, 255, 255, 0.1);
+  --accent: #4ade80;
+  --accent-contrast: #052e16;
+}
+
+/* =========================
+   BASE
+========================= */
+
+html,
+body {
+  height: 100%;
+}
+
+html {
+  background: var(--bg);
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-text);
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* 👉 UX GLOBAL BUTTONS */
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+/* =========================
+   FONTS
+========================= */
+
+.font-text {
+  font-family: var(--font-text);
+}
+
+.font-timer {
+  font-family: var(--font-timer);
+  font-variant-numeric: tabular-nums;
+}
+
+/* =========================
+   TIMER
+========================= */
+
+.timer-display {
+  font-family: var(--font-timer);
+  font-size: clamp(3.5rem, 12vw, 8rem);
+  line-height: 1;
+  letter-spacing: 0.08em;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent);
+}
+
+/* =========================
+   LAYOUT
+========================= */
+
+.app-shell {
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  border-bottom: 1px solid var(--border);
+  background: color-mix(in srgb, var(--bg) 82%, transparent);
+  backdrop-filter: blur(14px);
+}
+
+.app-footer {
+  position: sticky;
+  bottom: 0;
+  z-index: 20;
+  border-top: 1px solid var(--border);
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: blur(14px);
+}
+
+.app-panel {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+}
+
+/* =========================
+   MODES
+========================= */
+
+.mode-button {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  transition:
+    transform 160ms ease,
+    background 160ms ease,
+    border-color 160ms ease;
+}
+
+.mode-button:hover {
+  transform: translateY(-1px);
+  background: var(--surface-muted);
+}
+
+.mode-button.is-active {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 22%, transparent);
+}
+
+/* =========================
+   BUTTONS
+========================= */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 1rem;
+  padding: 0.85rem 1.15rem;
+  font-family: var(--font-text);
+  font-weight: 600;
+  transition:
+    transform 160ms ease,
+    opacity 160ms ease,
+    background 160ms ease,
+    border-color 160ms ease;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: var(--accent-contrast);
+}
+
+.btn-secondary {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+}
+
+/* =========================
+   ICON BUTTON
+========================= */
+
+.icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  border-radius: 999px;
+  width: 2.75rem;
+  height: 2.75rem;
+  transition:
+    transform 160ms ease,
+    background 160ms ease,
+    border-color 160ms ease;
+}
+
+.icon-button:hover {
+  transform: translateY(-1px);
+  background: var(--surface-muted);
+}
+
+.countdown-input {
+  width: 5.5rem;
+  border: 1px solid var(--border);
+  background: var(--surface-muted);
+  color: var(--text);
+  border-radius: 1rem;
+  padding: 0.9rem 0.75rem;
+  text-align: center;
+  font-family: var(--font-timer);
+  font-size: 1.5rem;
+  font-variant-numeric: tabular-nums;
+  outline: none;
+  transition:
+    border-color 160ms ease,
+    box-shadow 160ms ease,
+    background 160ms ease;
+}
+
+.countdown-input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 22%, transparent);
+  background: var(--surface);
+}
+
+.countdown-input:disabled {
+  opacity: 0.6;
+}
+
+.mode-button.is-disabled {
+  opacity: 0.45;
+  transform: none;
+}
+
+.mode-button.is-disabled:hover {
+  transform: none;
+  background: var(--surface);
+}
+
+.switch {
+  position: relative;
+  width: 3.5rem;
+  height: 2rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  transition:
+    background 160ms ease,
+    border-color 160ms ease,
+    opacity 160ms ease;
+}
+
+.switch.is-on {
+  background: color-mix(in srgb, var(--accent) 22%, var(--surface));
+  border-color: var(--accent);
+}
+
+.switch-thumb {
+  position: absolute;
+  top: 50%;
+  left: 0.2rem;
+  width: 1.45rem;
+  height: 1.45rem;
+  border-radius: 999px;
+  background: var(--text);
+  transform: translateY(-50%);
+  transition: transform 160ms ease, background 160ms ease;
+}
+
+.switch.is-on .switch-thumb {
+  transform: translate(1.45rem, -50%);
+  background: var(--accent);
+}
